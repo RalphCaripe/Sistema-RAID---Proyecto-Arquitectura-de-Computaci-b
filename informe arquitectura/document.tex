@@ -1,0 +1,112 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% Configuración de página
+\geometry{margin=2.5cm}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% Encabezado y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Sistemas RAIDS}
+\lhead{Arquitectura del Computador}
+\cfoot{\thepage}
+
+\begin{document}
+	
+	% Portada
+	\begin{titlepage}
+		\centering
+		\vspace*{1cm}
+		
+		\textbf{\Large República Bolivariana de Venezuela}\\
+		\textbf{\Large Universidad de Carabobo}\\
+		\textbf{\Large Facultad de Ciencias y Tecnología}\\
+		\textbf{\Large Departamento de Computación}\\
+		\textbf{\large Arquitectura del Computador}\\
+		\vspace{3cm}
+		
+		\textbf{\Huge Sistemas RAIDS}\\
+		
+		\vspace{2cm}
+		
+		\begin{flushleft}
+			\textbf{Profesor:} \\
+			Jose Canache \\
+			
+			\vspace{0.5cm}
+			
+			\textbf{Integrantes:} \\
+			Jesús Herrada -- 30647452 \\
+			Rafael Peréz \\
+		\end{flushleft}
+		
+		\vfill
+		
+		Naguanagua, 14 de octubre de 2025
+		
+	\end{titlepage}
+	
+	% Contenido principal
+	\section*{Abordamiento del Problema}
+	
+	¿Qué tienen en común los servidores de Google, los sistemas bancarios y las plataformas de streaming? Todos utilizan una variación de una tecnología desarrollada en 1987 llamada RAID, que, aunque tiene casi 40 años, sigue siendo fundamental para la infraestructura digital moderna.
+	
+	Es por ello, que se ha implementado el funcionamiento de los sistemas RAIDS en C++ como parte de nuestro proyecto de arquitectura del computador, simulando el comportamiento de los distintos tipos de configuraciones RAIDS, RAID 0, 1, 5 y 10 para ser específicos, esto con el objetivo de familiarizarse con la memoria y los discos de almacenamientos, así como utilizar algunas herramientas proporcionadas por C++ para su implementación.
+	
+	\section*{Técnicas computacionales para su solución}
+	
+	Para la simulación e implementación de los sistemas RAIDS en C++ fue necesario de los siguientes métodos:
+	
+	\begin{itemize}[leftmargin=*]
+		\item \textbf{Archivos de texto (.txt):} para la simulación de los discos de almacenamiento, necesarios para preservar la información, la lectura y escritura se utilizan archivos de texto, ya que son fáciles de utilizar y además, C++ proporciona herramientas funcionales para el uso de archivos como los métodos incluidos en la librería "\textbf{fstream}", como is\_open() o fail(), que nos permiten visualizar el estado de los archivos útiles por ejemplo para RAID0 en donde si un archivo falla se debe notificar al programa que a ocurrido un error.
+		
+		\item \textbf{Maps:} Los mapas son contenedores asociativos de la STL (Standard Template Library) que almacenan pares \textbf{clave-valor}, donde cada clave es única. Se implementan como árboles binarios balanceados (generalmente árboles rojo-negro). Los mapas los utilizamos para almacenar los datos leídos desde los discos, ya que para cada dato leído desde los archivos se proporciona una clave única, para saber cómo reconstruir el dato una vez es segmentado y escrito en cada disco, garantizando la eficiencia en búsqueda y también en almacenamiento.
+		
+		\item \textbf{POO:} Una de las grandes ventajas que proporciona C++, es la compatibilidad con la programación orientada a objetos, que nos permite reorganizar el código, modularizar y reutilizar el mismo, para nuestro proyecto usar la POO nos permitió distribuir el código de manera eficiente, implementando cada RAID como una clase propia y utilizando el principio de "\textbf{herencia}", ya que las distintas clases de \textbf{RAIDS} tienen muchos métodos en comunes y es por ellos que implementamos una clase base abstracta de la cual la demás clases heredan, mucho de los métodos similares que comparten cada clase.
+		
+		\item \textbf{Función Hash:} hash<type> es un \textbf{functor} (objeto función) de la STL que implementa una \textbf{función hash} para un tipo de dato, dado que nuestra implementación requiere que los datos ingresados tengan claves únicas las funciones hash son esenciales para esto ya que crean un valor en hexadecimal único como clave, para los \textbf{unordered-maps} usados en la implementación.
+		
+		\item \textbf{Vector:} Los \textbf{vectores} son contenedores de la STL que representan \textbf{arrays dinámicos} que pueden cambiar de tamaño automáticamente, útiles como para crear arreglos de objetos de tipo (archivo), guardar información, acceso a búsqueda de manera eficiente u otros.
+		
+		\item \textbf{Switch Case:} Utilizado para crear un menú dentro del programa para navegar a través de todas las opciones disponibles, lectura, escritura, verificación de estado del sistema u otro.
+		
+		\item \textbf{Algorithm:} El \textbf{header <algorithm>} es una de las bibliotecas más poderosas de la STL que contiene una colección de \textbf{funciones predefinidas} para operar sobre rangos de elementos, dado que nuestra implementación requiere de algoritmos más elaborados como el de búsqueda usamos algorithm y muchos de sus métodos útiles por ejemplo al buscar elementos en los mapas usamos find para garantizar una búsqueda segura y rápida.
+	\end{itemize}
+	
+	\section*{Análisis y comparación de resultados}
+	
+	\subsection*{Descripción general del proyecto}
+	
+	Esta implementación constituye un sistema de simulación educativa que replica los cuatro niveles más significativos de tecnología RAID (Redundant Array of Independent Disks), específicamente los niveles 0, 1, 5 y 10. El proyecto se desarrolla en C++ aprovechando sus capacidades de gestión de memoria, programación orientada a objetos y operaciones de bajo nivel para crear un modelo fiel de cómo funcionan estos sistemas de almacenamiento en entornos reales. La simulación no solo reproduce las operaciones básicas de lectura y escritura, sino que incorpora mecanismos avanzados de tolerancia a fallos, recuperación de datos y análisis de rendimiento, proporcionando una plataforma completa para entender los compromisos entre velocidad, capacidad y redundancia en sistemas de almacenamiento.
+	
+	\subsection*{Arquitectura Técnica y Componentes Implementados}
+	
+	\subsubsection*{Núcleo del Sistema de Almacenamiento}
+	
+	La implementación incluye una jerarquía de clases bien definida donde DiscoVirtual simula discos individuales con sectores direccionables, actúa como interfaz abstracta, y clases especializadas (RAID0, RAID1, RAID5, RAID10) implementan los algoritmos específicos de cada nivel. Cada controladora gestiona un array de discos virtuales y implementa los patrones de distribución de datos particulares de su nivel RAID, utilizando buffers de memoria para operaciones temporales y manejo de bloques con diferentes estrategias de segmentación.
+	
+	\subsubsection*{Mecanismos de Tolerancia a Fallos y Recuperación}
+	
+	Para los niveles redundantes (1, 5, 10), el sistema incorpora simuladores de fallos de disco que permiten probar escenarios de degradación y procedimientos de reconstrucción. En RAID 1, se implementa la conmutación automática a discos espejo; en RAID 5, se incluyen algoritmos de cálculo de paridad XOR y reconstrucción a partir de bloques supervivientes; y en RAID 10, se combinan ambas estrategias. El sistema también monitoriza el estado de integridad de cada disco y proporciona métricas de disponibilidad en tiempo real.
+	
+	\subsection*{Valor Educativo y Aprendizajes sobre Discos y Memoria}
+	
+	\subsubsection*{Gestión de Memoria y Optimización}
+	
+	El proyecto demuestra técnicas avanzadas de gestión de memoria en C++, incluyendo el uso de buffers circulares para operaciones de escritura, gestión eficiente de caché para bloques frecuentemente accedidos, y optimización de patrones de acceso a memoria para minimizar operaciones costosas. Se evidencian conceptos como localidad espacial y temporal, y cómo los diferentes esquemas RAID afectan los patrones de acceso a memoria y la eficiencia del uso de caché del procesador.
+	
+	\subsubsection*{Compromisos en Diseño de Sistemas de Almacenamiento}
+	
+	La implementación permite visualizar claramente los trade-offs entre velocidad, capacidad y confiabilidad: RAID 0 maximiza velocidad, pero sacrifica redundancia; RAID 1 ofrece máxima protección, pero duplica el costo de almacenamiento; RAID 5 balancea rendimiento y protección con overhead calculable; y RAID 10 combina ventajas a costo de complejidad. Estos compromisos son fundamentales para entender decisiones de diseño en sistemas de almacenamiento empresarial.
+	
+\end{document}
